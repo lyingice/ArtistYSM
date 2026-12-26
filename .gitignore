@@ -1,0 +1,14 @@
+# 本地研究资料（HTML 和 JSON 也可能内嵌完整原图）
+/ArtistYSM-review-images/
+/ArtistYSM-对照图库*.html*
+/ArtistYSM-对照图库*.json
+/ArtistYSM-学习索引*.json
+# 含他人成品模型的逆向测量，仅本地保留
+/ysm-character-craft/references/06-panels.md
+备份/
+测试截图/
+工作文件/
+交付/
+*.bak
+*.bbmodel
+*.zip
