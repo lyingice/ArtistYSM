@@ -1,10 +1,24 @@
-# ArtistYSM · V3.0 RC1
+# ArtistYSM · V3.0.0
+
+[下载主线源码](https://github.com/lyingice/ArtistYSM/archive/refs/heads/main.zip) · [查看发行版本](https://github.com/lyingice/ArtistYSM/releases)
 
 面向 Blockbench 和 Yes Steve Model（YSM）的角色制作 Skill。用原生 Cube、Group 和逐面 UV，从角色辨识点、灰模轮廓一路检查到绘色、骨骼和动作。它是一套按需使用的教材和只读检查工具，不是自动生成器，也不是可直接安装进游戏的角色包。
 
 **[打开 Skill 入口](ysm-character-craft/SKILL.md)** · [整模施工](ysm-character-craft/references/whole.md) · [整身联检](ysm-character-craft/references/integration.md) · [验收与返工](ysm-character-craft/references/review.md)
 
-## 使用
+## 快速开始
+
+解压后只需安装 `ysm-character-craft/`，不要把整个仓库放进技能目录。重启会话后，先用下面的只读示例确认能找到入口，再接入实际工程。
+
+```text
+/ysm-character-craft 只读检查这张角色设定，列出三个辨识点和第一批灰模要保留的轮廓。不修改工程。
+/ysm-character-craft 快速模式：只检查当前副本的耳后露肤，保持脸、衣装和贴图不动。
+/ysm-character-craft 高质量模式：根据原画制作可编辑灰模，分阶段复验，先不精绘、不打包。
+```
+
+默认只处理当前任务，不自动启动训练或整套回归。Blockbench 5.2.4、MCP Server 1.10.1 与 `ysm_modeling` 0.5.0 是实测组合，不代表最低版本要求。插件不随包分发；工具以当前宿主注册为准。见 [原生实操](ysm-character-craft/references/native05.md) 与 [工程保护](ysm-character-craft/references/mcp.md)。
+
+## 安装与可选检查工具
 
 将 `ysm-character-craft/` 整个目录放入支持 `SKILL.md` 的客户端技能目录，保持目录名和相对路径。以 ZCode 为例，可放到目标项目的 `.agents/skills/ysm-character-craft/`。如果已有同名版本，先备份并检查加载优先级。新会话中可用 `/ysm-character-craft` 指定调用。没有技能加载器也可以从入口按任务阅读。
 
@@ -30,7 +44,11 @@ python -I ysm-character-craft/scripts/check_uv_budget.py "角色副本.bbmodel" 
 
 ![同一站姿下，弯腰时头肩误挂和正确跟随的对比](ysm-character-craft/references/images/follow.png)
 
-## RC1 的验证边界
+## V3.0.0 更新与验证范围
+
+- 增加 [整发层次](ysm-character-craft/references/hair-layers.md)、[前发转折](ysm-character-craft/references/fringe-turn.md)、[侧鬓脸框](ysm-character-craft/references/side-locks.md) 和 [袖裙分层](ysm-character-craft/references/layer-read.md) 教学。
+- 补充 [低密度跨面绘色](ysm-character-craft/references/paint.md)、按批交接、颈角净空与 MCP 0.5 操作。五个新增只读工具分别检查侧面分区、色格、发面闭孔、分层贡献及交接差异。
+- 已知限制：局部练习仍出现眉尾、耳下小缝和长鬓台阶；整面采样可能漏掉细缝。透明面、动态遮挡和特殊骨架应单独复核。错缝色稿示意是离线投影，不是原生三版绘色验收。
 
 已做文字原创角色的全身灰模、局部像素试色和编辑器短动作练习。尚未验证完整角色精绘、不同环境下的自动触发及目标游戏版本的冷加载表现。静态检查、编辑器采样和游戏实测是三种不同证据。
 
