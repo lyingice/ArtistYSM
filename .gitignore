@@ -5,6 +5,10 @@
 /ArtistYSM-学习索引*.json
 # 含他人成品模型的逆向测量，仅本地保留
 /ysm-character-craft/references/06-panels.md
+/ysm-character-craft/references/images/13.png
+/ysm-character-craft/references/images/14.png
+__pycache__/
+*.py[cod]
 备份/
 测试截图/
 工作文件/
