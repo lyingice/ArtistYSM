@@ -63,12 +63,13 @@ description: 在 Blockbench 从原画设计、制作、拆解或修复可编辑�
 | 眼线位置、刘海遮瞳、斜看失神 | [F01 视线与遮挡](references/F01.md)，分眼比较同机位有发和无发 |
 | 刘海越顶、额角漏肤、鬓发僵直 | [F02 发根与鬓角](references/F02.md)，上下查越顶和盖下露肤，侧看耳前厚度与内片 |
 | 侧鬓像直板、颊侧方齿、长鬓与外翻混在一起 | [冠侧到颊边的脸框](references/side-locks.md)，先看内外两条边，再接自由端 |
-| 侧发、单束或后枕基础 | [发型工艺](references/03-hair.md)，只读目标部分 |
+| 侧发、单束或后枕基础 | [发型工艺](references/03-hair.md)，反向转折卡住时对照「三块练习」校正开工样件，不重复起稿 |
 | 长发像长板、自由束像挂条 | [主发与外束](references/flow.md)，隐藏外围后看主发是否成立 |
 | 中轴编发加两侧披发 | [分束与编发组合](references/braid.md)；交叉露尖再看 [压角纠错](references/braid-repair.md) |
 | 头身比相同却显脸宽、头顶平台、头肩失衡 | [P02 头壳、发顶与肩宽](references/P02.md)，先分开量头壳和外发 |
 | 身体、腿、膝肘与腰胯 | [素体](references/02-body.md) |
-| 睫线、眉眼、表情与眨眼 | [眉眼](references/04-eyes.md) |
+| 睫线、眉眼、表情与眨眼 | [眉眼](references/04-eyes.md)，眼神不对先关高光看眼裂和眉距，闭眼漏点查表情层 |
+| 前裙与侧裙接不上、裙角冒刺、分不清收口和明褶 | [衣装基础](references/05-dress.md) 的「裙角合片」，先判断两个自由端是交叉还是留缝 |
 | 胸衣、袖型、基础下裙 | [衣装基础](references/05-dress.md)；再查 [腰胯与动态净空](references/T02.md) |
 | 围巾、腰包、佩饰、尾带穿袖 | [固定座与自由端](references/accessories.md)，区分根部和末端碰撞 |
 | 靴子、高跟、足弓或结翼、带尾 | [鞋](references/07-shoes.md) 或 [蝴蝶结](references/08-bow.md) |
