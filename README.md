@@ -1,4 +1,10 @@
-# ArtistYSM · 4.0-rc3
+# ArtistYSM · 4.0-rc4
+
+## 4.0-rc4 候选版
+
+衣装先搭轮廓、开口和关节遮挡，布面细褶优先用贴图明暗表现。单袖去色后再与衣身合看，交回前重开副本确认默认贴图。
+
+[宽袖与褶影取舍](ysm-character-craft/references/sleeve-mass.md) · [敞开外套的衣身与帽兜](ysm-character-craft/references/coat-order.md)。一轮开放练习与静态试摆，尚未游戏实测。首版多图集重开异常在独立副本修复，不能计入首次通过。
 
 ## 4.0-rc3 候选版
 
