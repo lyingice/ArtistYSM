@@ -1,4 +1,4 @@
-# ArtistYSM · 4.0-rc1
+# ArtistYSM · 4.0-rc2
 
 [下载主线源码](https://github.com/lyingice/ArtistYSM/archive/refs/heads/main.zip) · [查看发行版本](https://github.com/lyingice/ArtistYSM/releases)
 
@@ -16,7 +16,7 @@
 /ysm-character-craft 高质量模式：根据原画制作可编辑灰模，分阶段复验，先不精绘、不打包。
 ```
 
-默认只处理当前任务，涉及发型或裙体改形先做对应的开工练习，不自动启动整套回归。Blockbench 5.2.4、MCP Server 1.10.1 与 `ysm_modeling` 0.5.0 是实测组合，不代表最低版本要求。插件不随包分发；工具以当前宿主注册为准。见 [原生实操](ysm-character-craft/references/native05.md) 与 [工程保护](ysm-character-craft/references/mcp.md)。
+默认只处理当前任务，涉及发型或裙体改形先做对应的开工练习，不自动启动整套回归。Blockbench 5.2.4、MCP Server 1.10.1 与 `ysm_modeling` 0.5.0 是实测组合，不代表最低版本要求。实际制作强制依赖 BSAM；插件不随包分发，确认缺失时由智能体按[安装与复验步骤](ysm-character-craft/references/bsam-setup.md)下载、校验并在权限内安装。只读分析不要求安装。见 [原生实操](ysm-character-craft/references/native05.md) 与 [工程保护](ysm-character-craft/references/mcp.md)。
 
 ## 安装与可选检查工具
 
@@ -27,10 +27,10 @@
 ```sh
 python -m pip install numpy pillow
 python -I ysm-character-craft/scripts/check_bbmodel.py "角色副本.bbmodel"
-python -I ysm-character-craft/scripts/check_uv_budget.py "角色副本.bbmodel" --density 2.5 --padding 1 --occupancy
+python -I ysm-character-craft/scripts/check_uv_budget.py "角色副本.bbmodel" --density 1 --padding 1 --occupancy
 ```
 
-第二个示例用于单图集、逐面 UV 的面积估算。密度是示例值，不是所有角色的固定标准。各脚本支持 `--help`，输入要求以对应章节为准。
+第二个示例用于单图集、逐面 UV 的面积估算。新增方块默认 1×（1 px/u），仅用户明确指定时改变倍率；原素体不自动重排。各脚本支持 `--help`，输入要求以对应章节为准。
 
 ## 这一版重点
 
@@ -44,7 +44,9 @@ python -I ysm-character-craft/scripts/check_uv_budget.py "角色副本.bbmodel" 
 
 ![同一站姿下，弯腰时头肩误挂和正确跟随的对比](ysm-character-craft/references/images/follow.png)
 
-## 4.0-rc1 候选规则
+## 4.0-rc2 候选规则
+
+本版内置 C 眼型，留出更多脸颊和眼下空间。新版素体直接使用，不重复缩放、不批量改旧角色。新增可绘面默认 1×，同源副本的 `check_rc1.py` 增加逐面密度检查（保留原命令名）。实际制作先检查 BSAM，缺失时按权限安装并复验。
 
 新角色默认从随包[第一代素体](ysm-character-craft/assets/第一代素体.bbmodel)的副本开始。显式不要素体或指定已有工程时按用户选择。默认锁定顶、侧、后九块发壳，只调色；前刘海同束宽厚各自极差不超过 0.1 模型单位；眉眼沿用原件，先调色，必要精修上限 25%。详见[保护范围、量法与只读检查](ysm-character-craft/references/base-rc1.md)。安装时保留 assets、references 和 scripts。此为候选版，不代表已通过新角色或游戏验收。
 

@@ -126,17 +126,77 @@ def check(data, base, require_fringe=False):
     return issues, strands, peak
 
 
+def check_density(data, base, density=1):
+    if not math.isfinite(density) or density <= 0:
+        raise ValueError('密度必须为正有限数')
+    old = {e['uuid'] for e in base['elements']}
+    added = [e for e in data['elements'] if e['uuid'] not in old]
+    if not added:
+        return 0, []
+
+    import base64
+    import io
+    from PIL import Image
+
+    texture, = data['textures']
+    prefix, encoded = texture['source'].split(',', 1)
+    if prefix != 'data:image/png;base64':
+        raise ValueError('新增面仅支持单张内嵌静态 PNG')
+    with Image.open(io.BytesIO(base64.b64decode(encoded, validate=True))) as image:
+        if image.format != 'PNG' or image.is_animated:
+            raise ValueError('需要静态 PNG')
+        width, height = image.size
+        image.load()
+    res = data['resolution']
+    logical = [texture.get('uv_' + axis, res[axis]) for axis in ('width', 'height')]
+    if not all(math.isfinite(n) and n > 0 for n in logical):
+        raise ValueError('逻辑 UV 尺寸无效')
+    sx, sy = width / logical[0], height / logical[1]
+    axes = {'north': (0,1), 'south': (0,1), 'east': (2,1),
+            'west': (2,1), 'up': (0,2), 'down': (0,2)}
+    errors = []
+    count = 0
+    for cube in added:
+        label = cube['name']
+        if cube['type'] != 'cube' or cube.get('box_uv', data.get('meta', {}).get('box_uv')):
+            raise ValueError(label + ' 新件须为逐面 UV 方块')
+        size = shape(cube)
+        start = count
+        for side, face in cube['faces'].items():
+            if face.get('texture') is None:
+                continue
+            count += 1
+            rotation = face.get('rotation', 0)
+            if face['texture'] != 0 or rotation % 90:
+                raise ValueError(f'{label}/{side} 纹理引用或面旋转异常')
+            u, v, r, b = face['uv']
+            actual = (abs(r-u)*sx, abs(b-v)*sy)
+            if rotation % 180:
+                actual = actual[::-1]
+            expected = tuple(max(1, math.floor(abs(size[i])*density + .5)) for i in axes[side])
+            if not all(abs(a-e) <= EPS for a, e in zip(actual, expected)):
+                errors.append(f'{label}/{side} 实际 {actual[0]:g}×{actual[1]:g}，应为 {expected[0]}×{expected[1]} px')
+        if count == start:
+            raise ValueError(label + ' 没有绑定纹理的面')
+    return count, errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('project', type=Path)
     parser.add_argument('--require-fringe', action='store_true', help='本批含刘海，缺束组时报错')
     parser.add_argument('--fringe-only', action='store_true', help='仅查前发，不比较基模')
+    parser.add_argument('--density', type=float, default=1, help='新增面物理像素/单位，默认 1×')
     args = parser.parse_args()
     try:
         data = json.loads(args.project.read_text(encoding='utf-8-sig'))
         base = None if args.fringe_only else json.loads(BASE.read_text(encoding='utf-8-sig'))
         issues, strands, peak = check(data, base, args.require_fringe or args.fringe_only)
-    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        if base is not None:
+            count, errors = check_density(data, base, args.density)
+            print(f'新增绑定面 {args.density:g}×：共 {count}，符合 {count-len(errors)}，偏差 {len(errors)}（最多列 5 项）')
+            issues.extend(errors[:5])
+    except (ImportError, OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:
         print('无法检查：', exc, file=sys.stderr)
         return 2
     print('基模：' + ('未查' if base is None else '对照 9 块发壳、36 块眉眼及父链'))

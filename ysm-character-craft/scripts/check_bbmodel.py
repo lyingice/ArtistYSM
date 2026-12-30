@@ -174,7 +174,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model', type=Path)
     parser.add_argument('--group')
-    parser.add_argument('--target', type=float)
+    parser.add_argument('--target', type=float, default=1.0, help='默认 1 px/u')
     args = parser.parse_args()
     if args.target is not None and not (math.isfinite(args.target) and args.target > 0):
         parser.error('目标密度必须为有限正数')

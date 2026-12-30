@@ -78,7 +78,7 @@ def budget(model, density, padding=0):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model',type=Path)
-    parser.add_argument('--density',type=float,required=True)
+    parser.add_argument('--density',type=float,default=1.0,help='物理像素/单位，默认 1×')
     parser.add_argument('--padding',type=int,default=0)
     parser.add_argument('--occupancy',action='store_true',help='额外统计当前逐面 UV 的引用与共享像素')
     args=parser.parse_args()
