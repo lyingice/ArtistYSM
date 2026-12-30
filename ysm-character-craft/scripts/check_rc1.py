@@ -1,5 +1,6 @@
 """只读检查第一代素体同源副本和显式分组的前刘海。"""
 import argparse
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import math
 import sys
@@ -160,7 +161,11 @@ def check_density(data, base, density=1):
         label = cube['name']
         if cube['type'] != 'cube' or cube.get('box_uv', data.get('meta', {}).get('box_uv')):
             raise ValueError(label + ' 新件须为逐面 UV 方块')
-        size = shape(cube)
+        # 先按工程十进制坐标求差，避免恰好半格的边因浮点减法被向下取整。
+        lengths = (abs(Decimal(str(b)) - Decimal(str(a)))
+                   for a, b in zip(vec(cube, 'from'), vec(cube, 'to')))
+        pixels = [max(1, int((n * Decimal(str(density))).to_integral_value(rounding=ROUND_HALF_UP)))
+                  for n in lengths]
         start = count
         for side, face in cube['faces'].items():
             if face.get('texture') is None:
@@ -173,7 +178,7 @@ def check_density(data, base, density=1):
             actual = (abs(r-u)*sx, abs(b-v)*sy)
             if rotation % 180:
                 actual = actual[::-1]
-            expected = tuple(max(1, math.floor(abs(size[i])*density + .5)) for i in axes[side])
+            expected = tuple(pixels[i] for i in axes[side])
             if not all(abs(a-e) <= EPS for a, e in zip(actual, expected)):
                 errors.append(f'{label}/{side} 实际 {actual[0]:g}×{actual[1]:g}，应为 {expected[0]}×{expected[1]} px')
         if count == start:

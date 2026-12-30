@@ -19,6 +19,13 @@ class DensityTests(unittest.TestCase):
         self.cube['faces']['east'] = {'texture': 0, 'uv': [3, 0, 4, 3]}
         self.assertEqual(rc['check_density'](self.data, base), (2, []))
 
+    def test_half_pixel_after_translation(self):
+        self.cube['from'][0] = -4.1
+        self.cube['to'][0] = -2.6
+        self.assertEqual(rc['check_density'](self.data, base), (1, []))
+        self.cube['to'][0] = -2.600001
+        self.assertEqual(len(rc['check_density'](self.data, base)[1]), 1)
+
     def test_override(self):
         self.face['uv'] = [0, 0, 4, 6]
         self.assertEqual(len(rc['check_density'](self.data, base)[1]), 1)

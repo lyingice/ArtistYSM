@@ -1,4 +1,10 @@
-# ArtistYSM · 4.0-rc2
+# ArtistYSM · 4.0-rc3
+
+## 4.0-rc3 候选版
+
+新增 [模型选择界面 GUI](ysm-character-craft/references/gui.md)、[中央垂发施工](ysm-character-craft/references/fringe-window.md)、[眼睛与脸部联调](ysm-character-craft/references/face-window.md)、[低密度风格化发色](ysm-character-craft/references/hair-values.md)。沿用 RC2 的 C 眼素体，补充[侧鬓反折与分层](ysm-character-craft/references/side-locks.md)，修正 UV 检查器在半格边界的浮点误报。
+
+验证范围：同实例开放练习，前发实搭与独立绘色各一次。绘色前后几何、UV、骨组和动画一致，新增 222 面符合 1×。原灰模仍有额角共面、转头鬓尾穿肩等结构问题，不能视为整模通过。尚未验证跨角色稳定性或游戏菜单表现。
 
 [下载主线源码](https://github.com/lyingice/ArtistYSM/archive/refs/heads/main.zip) · [查看发行版本](https://github.com/lyingice/ArtistYSM/releases)
 
