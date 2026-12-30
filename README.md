@@ -1,4 +1,4 @@
-# ArtistYSM · V3.0.0
+# ArtistYSM · 4.0-rc1
 
 [下载主线源码](https://github.com/lyingice/ArtistYSM/archive/refs/heads/main.zip) · [查看发行版本](https://github.com/lyingice/ArtistYSM/releases)
 
@@ -16,7 +16,7 @@
 /ysm-character-craft 高质量模式：根据原画制作可编辑灰模，分阶段复验，先不精绘、不打包。
 ```
 
-默认只处理当前任务，不自动启动训练或整套回归。Blockbench 5.2.4、MCP Server 1.10.1 与 `ysm_modeling` 0.5.0 是实测组合，不代表最低版本要求。插件不随包分发；工具以当前宿主注册为准。见 [原生实操](ysm-character-craft/references/native05.md) 与 [工程保护](ysm-character-craft/references/mcp.md)。
+默认只处理当前任务，涉及发型或裙体改形先做对应的开工练习，不自动启动整套回归。Blockbench 5.2.4、MCP Server 1.10.1 与 `ysm_modeling` 0.5.0 是实测组合，不代表最低版本要求。插件不随包分发；工具以当前宿主注册为准。见 [原生实操](ysm-character-craft/references/native05.md) 与 [工程保护](ysm-character-craft/references/mcp.md)。
 
 ## 安装与可选检查工具
 
@@ -44,7 +44,11 @@ python -I ysm-character-craft/scripts/check_uv_budget.py "角色副本.bbmodel" 
 
 ![同一站姿下，弯腰时头肩误挂和正确跟随的对比](ysm-character-craft/references/images/follow.png)
 
-## V3.0.0 更新与验证范围
+## 4.0-rc1 候选规则
+
+新角色默认从随包[第一代素体](ysm-character-craft/assets/第一代素体.bbmodel)的副本开始。显式不要素体或指定已有工程时按用户选择。默认锁定顶、侧、后九块发壳，只调色；前刘海同束宽厚各自极差不超过 0.1 模型单位；眉眼沿用原件，先调色，必要精修上限 25%。详见[保护范围、量法与只读检查](ysm-character-craft/references/base-rc1.md)。安装时保留 assets、references 和 scripts。此为候选版，不代表已通过新角色或游戏验收。
+
+## V3.0.0 历史验证范围
 
 - 增加 [整发层次](ysm-character-craft/references/hair-layers.md)、[前发转折](ysm-character-craft/references/fringe-turn.md)、[侧鬓脸框](ysm-character-craft/references/side-locks.md) 和 [袖裙分层](ysm-character-craft/references/layer-read.md) 教学。
 - 补充 [低密度跨面绘色](ysm-character-craft/references/paint.md)、按批交接、颈角净空与 MCP 0.5 操作。五个新增只读工具分别检查侧面分区、色格、发面闭孔、分层贡献及交接差异。

@@ -15,4 +15,5 @@ __pycache__/
 交付/
 *.bak
 *.bbmodel
+!/ysm-character-craft/assets/第一代素体.bbmodel
 *.zip
